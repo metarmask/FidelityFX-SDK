@@ -597,7 +597,8 @@ void LaunchParameters::ParsePermutationOption(PermutationOption& outPermutationO
     outPermutationOption.definitionUtf8 = WCharToUTF8(outPermutationOption.definition);
 
     size_t       openBracePos      = arg.find_first_of(L"{", 0);
-    std::wstring multiOptionSubStr = arg.substr(openBracePos + 1, arg.length() - openBracePos - 2);
+    size_t       closeBracePos     = arg.find_last_of(L"}");
+    std::wstring multiOptionSubStr = arg.substr(openBracePos + 1, closeBracePos - openBracePos - 1);
 
     Split(multiOptionSubStr, L",", outPermutationOption.values);
 #else
@@ -605,8 +606,9 @@ void LaunchParameters::ParsePermutationOption(PermutationOption& outPermutationO
     outPermutationOption.definition = arg.substr(2, equalPos - 2);
     outPermutationOption.definitionUtf8 = outPermutationOption.definition;
 
-    size_t       openBracePos      = arg.find_first_of("{", 0);
-    std::string multiOptionSubStr = arg.substr(openBracePos + 1, arg.length() - openBracePos - 2);
+    size_t      openBracePos      = arg.find_first_of("{", 0);
+    size_t      closeBracePos     = arg.find_last_of("}");
+    std::string multiOptionSubStr = arg.substr(openBracePos + 1, closeBracePos - openBracePos - 1);
 
     Split(multiOptionSubStr, ",", outPermutationOption.values);
 #endif
